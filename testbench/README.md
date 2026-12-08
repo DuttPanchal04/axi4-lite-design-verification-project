@@ -37,6 +37,8 @@ The test creates the environment and starts a sequence on the sequencer. The dri
 - axi_repeated_access_test
 - axi_regression_test (runs the 11 sequences sequentially)
 
+**Reported testcase outcome:** the submitted project report and presentation record all 11 individual testcases as PASS (11 passed, 0 failed, 0 skipped). The final coverage measurements are documented in [results/README.md](../results/README.md).
+
 See the [root README](../README.md) for scenario details and Vivado setup.
 
 ## Compile/top-level notes
