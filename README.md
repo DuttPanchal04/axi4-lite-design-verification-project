@@ -276,17 +276,17 @@ The submitted mini-project report and presentation record a completed Vivado XSi
 
 | Test name | Scenario | Reported status |
 |---|---|---|
-| axi_write_test | Basic write transaction | <badge color="success">PASS</badge> |
-| axi_read_test | Basic read transaction | <badge color="success">PASS</badge> |
-| axi_write_read_test | Write followed by readback | <badge color="success">PASS</badge> |
-| axi_all_registers_test | Access all 32 register locations | <badge color="success">PASS</badge> |
-| axi_overwrite_test | Overwrite stored register data | <badge color="success">PASS</badge> |
-| axi_data_patterns_test | Zero, all-ones, alternating, and walking patterns | <badge color="success">PASS</badge> |
-| axi_boundary_test | Lowest and highest tested addresses | <badge color="success">PASS</badge> |
-| axi_random_test | Randomized read/write transactions | <badge color="success">PASS</badge> |
-| axi_mixed_access_test | Mixed read/write operations | <badge color="success">PASS</badge> |
-| axi_reset_values_test | Register values following reset | <badge color="success">PASS</badge> |
-| axi_repeated_access_test | Repeated accesses to selected registers | <badge color="success">PASS</badge> |
+| axi_write_test | Basic write transaction | **PASS** |
+| axi_read_test | Basic read transaction | **PASS** |
+| axi_write_read_test | Write followed by readback | **PASS** |
+| axi_all_registers_test | Access all 32 register locations | **PASS** |
+| axi_overwrite_test | Overwrite stored register data | **PASS** |
+| axi_data_patterns_test | Zero, all-ones, alternating, and walking patterns | **PASS** |
+| axi_boundary_test | Lowest and highest tested addresses | **PASS** |
+| axi_random_test | Randomized read/write transactions | **PASS** |
+| axi_mixed_access_test | Mixed read/write operations | **PASS** |
+| axi_reset_values_test | Register values following reset | **PASS** |
+| axi_repeated_access_test | Repeated accesses to selected registers | **PASS** |
 
 **Regression summary:** 11 executed · 11 passed · 0 failed · 0 skipped.
 
