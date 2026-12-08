@@ -15,7 +15,7 @@ A hands-on **AMBA AXI4-Lite RTL verification project** using **SystemVerilog, UV
 - [Vivado setup and simulation](#️-setup-and-run-with-vivado-xsim)
 - [Test scenarios](#-test-scenarios)
 - [Assertions](#️-assertions)
-- [Coverage and results](#-coverage-and-current-results)
+- [Final verification results](#-final-verification-results)
 - [Waveforms](#-waveform-gallery)
 - [Limitations](#️-known-limitations-and-notes)
 - [Credits](#-credits-and-rtl-attribution)
@@ -123,7 +123,7 @@ For writes, the monitor publishes the accepted address/data and the scoreboard u
 
 ## 📁 Repository structure
 
-~~~text
+```text
 axi4-lite-design-verification-project/
 ├── design/
 │   ├── axi4_lite_master.sv
@@ -149,15 +149,26 @@ axi4-lite-design-verification-project/
 │   ├── run.do
 │   └── README.md
 ├── docs/
-│   ├── architecture/
+│   ├── 26014991011_DuttPanchal_Mini_Project_PPT.pdf
+│   ├── 26014991011_DuttPanchal_Mini_Project_Report.pdf
 │   ├── waveforms/
+│   │   ├── all_registers_write_read.png
+│   │   ├── data_overwrite_test.png
+│   │   ├── random_test.png
+│   │   ├── read_test.png
+│   │   ├── reset_test.png
+│   │   ├── write_read_test.png
+│   │   └── write_test.png
 │   └── README.md
 ├── results/
+│   ├── code_coverage_report.png
+│   ├── functional_coverage_reprt.png
 │   └── README.md
 ├── .gitignore
 └── README.md
-~~~
+```
 
+The report and presentation are stored in `docs/`. Waveform captures are kept in `docs/waveforms/`; coverage evidence is kept in `results/`.
 ## 💻 Requirements
 
 - AMD/Xilinx Vivado with XSim.
@@ -296,7 +307,7 @@ The **axi_cg** covergroup in **testbench/axi_coverage.sv** samples read/write op
 
 <badge color="success">66.6667% reported</badge>
 
-<img width="997" height="430" alt="image" src="https://github.com/user-attachments/assets/263211ee-8611-4c5d-aac5-66b0e4473db3" />
+![Functional coverage report](results/functional_coverage_reprt.png)
 
 This is the total group coverage score shown in the submitted Vivado XSim coverage evidence. **Coverage database scope note:** the detailed project report states that the functional coverage report database displayed one test. The presentation describes coverage collection during the final regression, but the report does not establish that per-test databases were merged. Therefore, this README records the measured 66.6667% score without calling it a verified merged 11-test aggregate.
 
@@ -304,7 +315,7 @@ This is the total group coverage score shown in the submitted Vivado XSim covera
 
 The submitted Vivado Simulator coverage report (version 2024.2.0) records:
 
-<img width="997" height="420" alt="image" src="https://github.com/user-attachments/assets/7f795935-7e09-4f9f-9e72-dac6695b22a5" />
+![RTL code coverage report](results/code_coverage_report.png)
 
 | Metric | Reported score |
 |---|---:|
@@ -323,18 +334,28 @@ The earlier partial-run figures (18.2292% functional and 50.3987% statement cove
 
 ## 🌊 Waveform gallery
 
-Add 2–3 representative screenshots after capturing them from reviewed runs. These image links are placeholders until the files are committed.
+The following screenshots are committed in the repository. Waveform images are stored in [docs/waveforms/](docs/waveforms/); coverage screenshots are stored separately in [results/](results/).
 
 ### 1. AXI4-Lite write transaction
-<img width="998" height="455" alt="image" src="https://github.com/user-attachments/assets/66a1c223-8b25-4cd5-9c08-23ca71f894a7" />
+![Write transaction waveform](docs/waveforms/write_test.png)
 
 ### 2. AXI4-Lite read transaction
-<img width="998" height="447" alt="image" src="https://github.com/user-attachments/assets/6731104c-8027-4b50-a128-eda10a6f0e70" />
+![Read transaction waveform](docs/waveforms/read_test.png)
 
-### 3. Write and then Read
-<img width="998" height="446" alt="image" src="https://github.com/user-attachments/assets/6940de5d-37ec-4688-9dbd-cdaa830c950f" />
+### 3. Write and read transaction
+![Write/read waveform](docs/waveforms/write_read_test.png)
 
-Store all waveform screenshots in [docs/waveforms/](docs/waveforms/).
+### 4. All-register write/read test
+![All-register access waveform](docs/waveforms/all_registers_write_read.png)
+
+### 5. Overwrite test
+![Overwrite waveform](docs/waveforms/data_overwrite_test.png)
+
+### 6. Randomized test
+![Random test waveform](docs/waveforms/random_test.png)
+
+### 7. Reset test
+![Reset waveform](docs/waveforms/reset_test.png)
 
 ## ⚠️ Known limitations and notes
 
