@@ -1,11 +1,22 @@
 # 📚 Project documentation
 
-- architecture/ — add block diagrams, signal/channel descriptions, and verification architecture.
-- waveforms/ — add waveform screenshots captured from reviewed simulations.
+This directory contains the submitted project documents and waveform evidence.
 
-Suggested featured screenshot names:
-- waveforms/axi_write.png
-- waveforms/axi_read.png
-- waveforms/axi_mixed_access.png
+## Project documents
 
-The root README links to these three featured screenshots. Add more screenshots here and link them from the root README or a dedicated report.
+- [Mini-project report](26014991011_DuttPanchal_Mini_Project_Report.pdf)
+- [Project presentation](26014991011_DuttPanchal_Mini_Project_PPT.pdf)
+
+## Waveform screenshots
+
+All transaction waveform captures are stored in [waveforms/](waveforms/):
+
+- [Write transaction](waveforms/write_test.png)
+- [Read transaction](waveforms/read_test.png)
+- [Write followed by read](waveforms/write_read_test.png)
+- [All-register write/read](waveforms/all_registers_write_read.png)
+- [Data overwrite](waveforms/data_overwrite_test.png)
+- [Randomized accesses](waveforms/random_test.png)
+- [Reset behavior](waveforms/reset_test.png)
+
+Coverage screenshots are kept separately in [../results/](../results/) to avoid duplicate evidence files.
