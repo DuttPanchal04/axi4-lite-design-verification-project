@@ -1,0 +1,18 @@
+# Simulator outputs
+sim/logs/*
+!sim/logs/.gitkeep
+sim/work/
+work/
+transcript
+*.log
+*.wlf
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+*.jou
+*.pb
+*.cache/
+.DS_Store
+.vscode/
+.idea/
