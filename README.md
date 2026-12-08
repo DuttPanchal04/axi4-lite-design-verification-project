@@ -268,32 +268,54 @@ Four concurrent SVA properties are defined in **testbench/axi4_lite_if.sv**. The
 
 These are selected stability checks, not an exhaustive AXI4-Lite assertion suite. Passing these assertions does not prove complete protocol compliance. Check simulator output for failures; the presence of properties in source code is not proof that they passed.
 
-## 📊 Coverage and current results
+## 📊 Final verification results
+
+The submitted mini-project report and presentation record a completed Vivado XSim verification run. **All 11 planned UVM testcases are reported as PASS: 11 passed, 0 failed, and 0 skipped.** The regression exercises basic read/write operations, all 32 register locations, overwrite behavior, data patterns, boundary addresses, randomized and mixed accesses, reset values, and repeated accesses. The UVM scoreboard is used for expected-versus-observed read-data checking.
+
+### Test results
+
+| Test name | Scenario | Reported status |
+|---|---|---|
+| axi_write_test | Basic write transaction | <badge color="success">PASS</badge> |
+| axi_read_test | Basic read transaction | <badge color="success">PASS</badge> |
+| axi_write_read_test | Write followed by readback | <badge color="success">PASS</badge> |
+| axi_all_registers_test | Access all 32 register locations | <badge color="success">PASS</badge> |
+| axi_overwrite_test | Overwrite stored register data | <badge color="success">PASS</badge> |
+| axi_data_patterns_test | Zero, all-ones, alternating, and walking patterns | <badge color="success">PASS</badge> |
+| axi_boundary_test | Lowest and highest tested addresses | <badge color="success">PASS</badge> |
+| axi_random_test | Randomized read/write transactions | <badge color="success">PASS</badge> |
+| axi_mixed_access_test | Mixed read/write operations | <badge color="success">PASS</badge> |
+| axi_reset_values_test | Register values following reset | <badge color="success">PASS</badge> |
+| axi_repeated_access_test | Repeated accesses to selected registers | <badge color="success">PASS</badge> |
+
+**Regression summary:** 11 executed · 11 passed · 0 failed · 0 skipped.
 
 ### Functional coverage
 
-The **axi_cg** covergroup in **testbench/axi_coverage.sv** samples:
-- Read versus write operation.
-- Register address bins for addresses 0 through 31.
-- The cross between operation type and address.
+The **axi_cg** covergroup in **testbench/axi_coverage.sv** samples read/write operation type, address bins for register locations 0–31, and the operation/address cross.
 
-**Previously observed functional coverage: 18.2292%** from a limited **axi_write_test** run containing one write to address 4. The configured goal was 100%. This is a partial, single-test measurement—not full regression coverage.
+<badge color="success">66.6667% reported</badge>
 
-### Code coverage
+This is the total group coverage score shown in the submitted Vivado XSim coverage evidence. **Coverage database scope note:** the detailed project report states that the functional coverage report database displayed one test. The presentation describes coverage collection during the final regression, but the report does not establish that per-test databases were merged. Therefore, this README records the measured 66.6667% score without calling it a verified merged 11-test aggregate.
 
-An earlier simulator code-coverage run reported **50.3987% statement coverage** across 9 files/modules/instances. This is a historical partial measurement, not a final regression result. Branch, condition, toggle, and FSM percentages are not published because no verified final report for those metrics is included.
+### RTL code coverage
 
-### Result summary
+The submitted Vivado Simulator coverage report (version 2024.2.0) records:
 
-| Item | Implementation/status | Verified result published |
-|---|---|---|
-| 11 individual tests | Implemented | Per-test PASS/FAIL not yet published |
-| axi_regression_test | Implemented | Full regression result not yet published |
-| 4 SVA properties | Implemented | Assertion run summary not yet published |
-| Functional coverage | Implemented | 18.2292% in the limited run described above |
-| Code statement coverage | Simulator-generated | 50.3987% in the earlier partial run described above |
+| Metric | Reported score |
+|---|---:|
+| Statement coverage | **83.7386%** |
+| Branch coverage | **37.6190%** |
+| Condition coverage | **64.4444%** |
+| Toggle coverage | **11.8500%** |
 
-Do not label tests PASS until a fresh run log has been reviewed. Store final test logs and coverage exports in **results/** with simulator version, test name, random seed, and run date.
+The results show stronger statement coverage than branch and toggle coverage. Additional targeted tests could improve decision-outcome and signal-transition coverage. Coverage percentages are evidence of exercised behavior, not proof that the design is bug-free.
+
+### Result provenance
+
+These results are transcribed from the submitted mini-project report (Chapter 7, pages 21–27) and presentation (slides 16–24). The exact final regression Tcl command/coverage merge procedure is not included in the report; no command is invented here. Store original logs and exported HTML reports in **results/** when available.
+
+The earlier partial-run figures (18.2292% functional and 50.3987% statement coverage) are superseded by the final results above and are intentionally not presented as project outcomes.
 
 ## 🌊 Waveform gallery
 
@@ -317,6 +339,7 @@ Store all waveform screenshots in [docs/waveforms/](docs/waveforms/).
 - Functional coverage models operation type, register address, and their cross. It does not cover every response, strobe, wait-state, or reset scenario.
 - The scoreboard checks register readback against its expected-memory model; it is not a complete AXI protocol checker.
 - The repository includes **sim/run.bash** and **sim/run.do**, but they are legacy/in-progress scripts and do not match the current source layout/top naming. They reference flat source filenames and tb_top.sv, whereas current sources are under design/ and testbench/, with the top in testbench/testbench.sv. The documented starting flow is Vivado GUI/XSim; update scripts for your simulator before use.
+- The submitted report's functional coverage database lists one test; do not claim the 66.6667% score is a merged 11-test aggregate unless the merged database is independently confirmed.
 - Do not compare coverage percentages from different simulators or compile/elaboration options as though they came from the same run.
 
 ## 🙌 Credits and RTL attribution
