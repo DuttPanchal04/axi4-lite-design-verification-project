@@ -1,24 +1,24 @@
-# 📊 Verification results
+# 📊 Final verification results
 
-This folder documents the final results reported for the AXI4-Lite SystemVerilog/UVM mini project.
+This folder contains the final coverage evidence and a summary of the results documented in the submitted mini-project report and presentation.
 
-## Final regression summary
+## Regression summary
 
-The submitted mini-project report (Chapter 7, pages 21–22) and presentation (slides 16–18) report that all 11 UVM testcases completed successfully.
+The report and presentation record all 11 planned UVM testcases as passing.
 
-| Testcase | Verification focus | Reported status |
+| Testcase | Verification focus | Status |
 |---|---|---|
-| axi_write_test | Basic write transaction | **PASS** |
-| axi_read_test | Basic read transaction | **PASS** |
-| axi_write_read_test | Write and readback consistency | **PASS** |
-| axi_all_registers_test | Read/write across all 32 register locations | **PASS** |
-| axi_overwrite_test | Updating previously stored data | **PASS** |
-| axi_data_patterns_test | Zero, all-ones, and alternating/data patterns | **PASS** |
-| axi_boundary_test | Lowest/highest supported test addresses | **PASS** |
-| axi_random_test | Randomized read/write accesses | **PASS** |
-| axi_mixed_access_test | Mixed read/write operations | **PASS** |
-| axi_reset_values_test | Register values after reset | **PASS** |
-| axi_repeated_access_test | Repeated access to selected registers | **PASS** |
+| `axi_write_test` | Basic write transaction | **PASS** |
+| `axi_read_test` | Basic read transaction | **PASS** |
+| `axi_write_read_test` | Write and readback consistency | **PASS** |
+| `axi_all_registers_test` | Access across all 32 register locations | **PASS** |
+| `axi_overwrite_test` | Updating previously stored register data | **PASS** |
+| `axi_data_patterns_test` | Zero, all-ones, alternating, walking-1 and walking-0 patterns | **PASS** |
+| `axi_boundary_test` | Lowest and highest tested addresses (0 and 31) | **PASS** |
+| `axi_random_test` | 100 randomized read/write transactions | **PASS** |
+| `axi_mixed_access_test` | Mixed read/write operations | **PASS** |
+| `axi_reset_values_test` | Register values following reset | **PASS** |
+| `axi_repeated_access_test` | Repeated write/read accesses | **PASS** |
 
 | Regression metric | Result |
 |---|---:|
@@ -27,72 +27,67 @@ The submitted mini-project report (Chapter 7, pages 21–22) and presentation (s
 | Failed | **0** |
 | Skipped | **0** |
 
-The presentation also records completion of RTL selection, UVM component integration, compilation/debugging, simulation, and scoreboard validation.
+**Overall reported regression status: 11/11 PASS.**
 
 ## Functional coverage
 
-The `axi_cg` functional covergroup samples:
-- Operation type: read or write.
-- Address bins for the 32 register locations (0–31).
+The `axi_cg` covergroup samples:
+- Read/write operation type.
+- Address bins for register locations 0–31.
 - Cross coverage between operation type and address.
 
-| Metric | Result |
-|---|---:|
-| Total group coverage | **66.6667%** |
-| Coverage group | `axi_cg` |
+![Functional coverage report](functional_coverage_reprt.png)
 
-**Interpretation / scope:** The detailed report (pages 5 and 26–27) explicitly notes that the displayed functional coverage database contains one test. The presentation (slide 19) describes coverage collection during the final regression, but the report does not demonstrate a merged 11-test coverage database. The 66.6667% value is therefore recorded as the reported coverage result, without asserting that it is a merged aggregate of all 11 testcases.
+| Metric | Reported result |
+|---|---:|
+| Total functional coverage | **66.6667%** |
+
+**Coverage database scope:** The detailed report states that the displayed functional coverage database contains one test. The presentation describes coverage collection during the final regression, but the report does not establish that per-test databases were merged. Therefore, 66.6667% is recorded as the reported score, not as a verified merged aggregate across all 11 tests.
 
 ## RTL code coverage
 
-The submitted Vivado Simulator coverage report, identified as version **2024.2.0**, records:
+The submitted Vivado Simulator coverage report (version **2024.2.0**) records:
 
-| Coverage metric | Result |
+![RTL code coverage report](code_coverage_report.png)
+
+| Coverage metric | Reported result |
 |---|---:|
 | Statement coverage | **83.7386%** |
 | Branch coverage | **37.6190%** |
 | Condition coverage | **64.4444%** |
 | Toggle coverage | **11.8500%** |
 
-Statement coverage is comparatively higher, while branch and toggle coverage leave room for improvement. Additional directed tests can target uncovered decision outcomes, independent channel timing, backpressure, and signal transitions.
+Statement coverage is higher than branch and toggle coverage. Additional directed tests could target uncovered decision outcomes and signal transitions. Coverage is a measure of exercised code, not proof that the design is bug-free.
 
-## Verification setup recorded in the report
+## Simulation setup recorded in the report
 
 - HDL: SystemVerilog
-- Methodology: UVM
+- Verification methodology: UVM
 - Simulator: AMD/Xilinx Vivado Simulator (XSim)
 - Coverage report version: Vivado Simulator Coverage Report 2024.2.0
 - Testbench top: `tb_top`
 - Waveform viewer: Vivado waveform viewer
 
-## Evidence and report locations
+## Source of reported results
 
-The numerical results and pass/fail matrix above are transcribed from:
-- Mini-project report, Chapter 7, pages 21–27.
-- Project presentation, slides 16–24.
+The pass/fail matrix and numerical coverage values are transcribed from:
+- [Mini-project report](../docs/26014991011_DuttPanchal_Mini_Project_Report.pdf), Chapter 7, pages 21–27.
+- [Project presentation](../docs/26014991011_DuttPanchal_Mini_Project_PPT.pdf), slides 16–24.
 
-The report leaves the exact final regression Tcl procedure and coverage merge command as an item to be inserted. This repository therefore does not invent a command or claim a particular merge operation.
+The report does not provide the exact final regression Tcl command or coverage-database merge procedure. No command or merge step is assumed here.
 
-Add the original exported HTML coverage reports, simulation logs, and waveform captures to this folder when available. Suggested structure:
+## Evidence organization
 
-```text
-results/
-├── README.md
-├── regression/
-│   ├── regression_summary.txt
-│   └── per_test_logs/
-├── functional_coverage/
-│   └── xsim_functional_coverage_report/
-└── code_coverage/
-    └── xsim_code_coverage_report/
-```
+- Waveform screenshots: [`docs/waveforms/`](../docs/waveforms/)
+- Functional coverage screenshot: [`functional_coverage_reprt.png`](functional_coverage_reprt.png)
+- Code coverage screenshot: [`code_coverage_report.png`](code_coverage_report.png)
 
-## Future coverage improvements
+Only coverage screenshots are kept in this directory; waveform screenshots are maintained in `docs/waveforms/` to avoid duplicate files.
 
-- Improve branch and toggle coverage with targeted stimulus.
+## Potential coverage improvements
+
 - Add independent AW/W channel timing and READY backpressure scenarios.
 - Exercise response-channel stalls.
 - Expand functional coverage for response types, strobe behavior, wait states, and transaction ordering.
-- Merge per-test functional coverage databases and regenerate the report if an aggregate regression score is required.
-- Extend assertion-based protocol checking beyond the four selected stability properties.
-
+- Merge per-test functional coverage databases and regenerate a verified aggregate score if required.
+- Extend assertion-based checking beyond the four selected stability properties.
