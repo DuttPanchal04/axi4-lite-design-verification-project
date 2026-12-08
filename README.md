@@ -296,11 +296,15 @@ The **axi_cg** covergroup in **testbench/axi_coverage.sv** samples read/write op
 
 <badge color="success">66.6667% reported</badge>
 
+<img width="997" height="430" alt="image" src="https://github.com/user-attachments/assets/263211ee-8611-4c5d-aac5-66b0e4473db3" />
+
 This is the total group coverage score shown in the submitted Vivado XSim coverage evidence. **Coverage database scope note:** the detailed project report states that the functional coverage report database displayed one test. The presentation describes coverage collection during the final regression, but the report does not establish that per-test databases were merged. Therefore, this README records the measured 66.6667% score without calling it a verified merged 11-test aggregate.
 
 ### RTL code coverage
 
 The submitted Vivado Simulator coverage report (version 2024.2.0) records:
+
+<img width="997" height="420" alt="image" src="https://github.com/user-attachments/assets/7f795935-7e09-4f9f-9e72-dac6695b22a5" />
 
 | Metric | Reported score |
 |---|---:|
@@ -322,13 +326,13 @@ The earlier partial-run figures (18.2292% functional and 50.3987% statement cove
 Add 2–3 representative screenshots after capturing them from reviewed runs. These image links are placeholders until the files are committed.
 
 ### 1. AXI4-Lite write transaction
-![AXI4-Lite write waveform](docs/waveforms/axi_write.png)
+<img width="998" height="455" alt="image" src="https://github.com/user-attachments/assets/66a1c223-8b25-4cd5-9c08-23ca71f894a7" />
 
 ### 2. AXI4-Lite read transaction
-![AXI4-Lite read waveform](docs/waveforms/axi_read.png)
+<img width="998" height="447" alt="image" src="https://github.com/user-attachments/assets/6731104c-8027-4b50-a128-eda10a6f0e70" />
 
-### 3. Mixed register accesses
-![AXI4-Lite mixed access waveform](docs/waveforms/axi_mixed_access.png)
+### 3. Write and then Read
+<img width="998" height="446" alt="image" src="https://github.com/user-attachments/assets/6940de5d-37ec-4688-9dbd-cdaa830c950f" />
 
 Store all waveform screenshots in [docs/waveforms/](docs/waveforms/).
 
